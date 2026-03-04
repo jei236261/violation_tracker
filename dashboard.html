@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - NCLC SVS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>NCLC SVS</h2>
+        <nav style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="/dashboard?role={{role}}" class="nav-item">🏠 Dashboard</a>
+    
+            {% if role == 'Faculty' or role == 'Teacher' %}
+                <a href="/student_directory?role={{role}}" class="nav-item">👥 Student Directory</a>
+            {% else %}
+                <a href="/report?role={{role}}" class="nav-item">🚩 Report Incident</a>
+            {% endif %}
+
+            <a href="/my_reports?role={{role}}" class="nav-item">📂 My Reports</a>
+            <a href="/about?role={{role}}" class="nav-item">ℹ️ About NCLC SVS</a>
+        </nav>
+
+        <div class="account-box">
+            <span>Logged in as:</span>
+            <div style="font-weight: bold; color: var(--nclc-yellow); text-transform: uppercase;">{{ role }}</div>
+        </div>
+        
+        <a href="/" class="nav-item" style="margin-top: 20px; text-align: center; border: 1px solid rgba(255,255,255,0.3);">Logout</a>
+    </div>
+
+    <div class="main-content">
+        <header style="margin-bottom: 30px;">
+            <h1 style="color: var(--nclc-blue); margin: 0;">Dashboard</h1>
+            <p style="color: #888;">Welcome back! Here's the current status of school violations.</p>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span>Total Reports</span>
+                <div class="stat-num">{{ total }}</div>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending</span>
+                <div class="stat-num" style="color: #f39c12;">{{ pending }}</div>
+            </div>
+
+            <div class="stat-card">
+                <span>Investigating</span>
+                <div class="stat-num" style="color: #3498db;">{{ investigating }}</div>
+            </div>
+
+            <div class="stat-card">
+                <span>Resolved</span>
+                <div class="stat-num" style="color: #2ecc71;">{{ resolved }}</div>
+            </div>
+        </div>
+
+        <div class="main-dashboard">
+    
+    <div style="display: flex; gap: 20px; margin-top: 30px;">
+        
+        <div style="flex: 2;">
+             <h3>Recent Reports</h3>
+             </div>
+
+        <div style="flex: 1;">
+            <h3>Quick Actions</h3>
+            <p style="color: #666; font-size: 0.9rem;">Common things you can do.</p>
+
+            {% if role == 'Admin' %}
+            <div style="background: white; padding: 20px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-top: 15px;">
+                <a href="/all-reports?role={{role}}" 
+                   style="display: block; background: #FFD700; color: #0047AB; text-align: center; padding: 15px; border-radius: 15px; font-weight: bold; text-decoration: none; margin-bottom: 10px;">
+                   Review Reports
+                </a>
+                <p style="font-size: 0.8rem; color: #888; text-align: center;">Approve, investigate, or resolve submitted incidents.</p>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+
+        <div style="margin-top: 50px;">
+            <h3 style="color: var(--nclc-blue); margin-bottom: 20px;">Quick Actions</h3>
+            <div style="max-width: 400px;">
+                <a href="/report?role={{role}}" style="text-decoration: none;">
+                    <button class="btn-yellow">🚩 REPORT AN INCIDENT</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

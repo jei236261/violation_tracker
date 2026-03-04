@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Select Role - NCLC SVS</title>
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h2>Select Access Level</h2>
+            <p style="color: #666; margin-bottom: 30px;">Choose your role to continue to login</p>
+            
+            <a href="/login?role=Student">
+                <button class="btn-yellow">STUDENT</button>
+            </a>
+            
+            <a href="/login?role=Faculty">
+                <button class="btn-yellow">TEACHER / FACULTY</button>
+            </a>
+            
+            <a href="/login?role=Admin">
+                <button class="btn-yellow">ADMIN</button>
+            </a>
+
+            <div style="margin-top: 30px;">
+                <a href="/" style="color: var(--nclc-blue); text-decoration: none; font-weight: bold;">
+                    ← Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

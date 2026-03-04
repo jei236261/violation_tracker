@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>About - NCLC SVS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="dashboard-body">
+
+    <div class="sidebar">
+        <h2>NCLC SVS</h2>
+        <nav style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="/dashboard?role={{role}}" class="nav-item">🏠 Dashboard</a>
+    
+            {% if role == 'Faculty' or role == 'Teacher' %}
+                <a href="/student_directory?role={{role}}" class="nav-item">👥 Student Directory</a>
+            {% else %}
+                <a href="/report?role={{role}}" class="nav-item">🚩 Report Incident</a>
+            {% endif %}
+
+            {% if role == 'Admin' %}
+                <a href="/all-reports?role={{role}}" class="nav-item">📋 All Reports</a>
+                <a href="/student-history?role={{role}}" class="nav-item">⏳ Student History</a>
+            {% endif %}
+
+            <a href="/my_reports?role={{role}}" class="nav-item">📂 My Reports</a>
+            <a href="/about?role={{role}}" class="nav-item">ℹ️ About NCLC SVS</a>
+        </nav>
+        <div class="user-info">
+            <small>Logged in as:</small>
+            <strong>{{ role }}</strong>
+        </div>
+        
+        <a href="/" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="main-content about-container">
+        <div class="about-card">
+            <h1>About NCLC SVS</h1>
+            <hr>
+            <h3>Violation Management System</h3>
+            <p>NCLC SVS is a digital platform for the National Christian Life College to maintain school discipline and monitor student conduct through a transparent, database-driven system.</p>
+            
+            <div class="about-details">
+                <p><strong>Developed for:</strong> National Christian Life College</p>
+                <p><strong>Status:</strong> <span class="status-tag">Operational</span></p>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

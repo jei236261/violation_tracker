@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Report Incident - NCLC SVS</title>
+</head>
+<body style="display: flex; margin: 0; background-color: #0047AB; height: 100vh;">
+
+    <div class="sidebar" style="width: 280px; padding: 20px; color: white;">
+        <h2>NCLC SVS</h2>
+        <nav style="display: flex; flex-direction: column;">
+            <a href="/dashboard?role={{role}}" class="nav-item">🏠 Dashboard</a>
+    
+            {% if role == 'Faculty' or role == 'Teacher' %}
+            <a href="/student_directory?role={{role}}" class="nav-item">👥 Student Directory</a>
+            <a href="/all-reports?role={{role}}" class="nav-item">📋 All Reports</a>
+            {% else %}
+            <a href="/report?role={{role}}" class="nav-item">🚩 Report Incident</a>
+            {% endif %}
+
+            <a href="/my_reports?role={{role}}" class="nav-item">📂 My Reports</a>
+            <a href="/about?role={{role}}" class="nav-item">ℹ️ About NCLC SVS</a>
+        </nav>
+    </div>
+
+    <div class="main-content" style="flex-grow: 1; background: #f4f9fc; margin: 15px; border-radius: 40px; padding: 40px;">
+        <h1 style="color: #0047AB;">Report an Incident</h1>
+        <p>Please provide the details of the violation below.</p>
+
+        <form action="/report?role={{role}}" method="POST" style="max-width: 500px; margin-top: 30px;">
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: bold;">Violation Type</label>
+                <input type="text" name="type" placeholder="e.g. Dress Code, Vandalism" required 
+                       style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ddd;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: bold;">Location</label>
+                <input type="text" name="location" placeholder="e.g. Gymnasium, Canteen" required 
+                       style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ddd;">
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 8px; font-weight: bold;">Description</label>
+                <textarea name="desc" rows="4" placeholder="Describe what happened..." required 
+                          style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ddd;"></textarea>
+            </div>
+
+            <button type="submit" class="btn-yellow" style="width: 100%; padding: 15px; border-radius: 10px; font-weight: bold;">
+                SUBMIT TO DATABASE
+            </button>
+        </form>
+    </div>
+</body>
+</html>

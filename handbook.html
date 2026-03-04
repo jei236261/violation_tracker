@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Handbook</title>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="sidebar">
+            <h2 style="color: var(--nclc-yellow);">NCLC SVS</h2>
+            <a href="/dashboard?role={{role}}" class="nav-item">🏠 Dashboard</a>
+            <a href="/report?role={{role}}" class="nav-item">🚩 Report Incident</a>
+            <a href="/my_reports?role={{role}}" class="nav-item">📂 My Reports</a>
+            <a href="/handbook?role={{role}}" class="nav-item active">📚 Handbook</a>
+            <a href="/logout" class="nav-item" style="margin-top:auto">Logout</a>
+        </div>
+        <div class="main-content">
+            <h1>NCLC Student Handbook</h1>
+            <div class="stat-card" style="margin-bottom: 20px;">
+                <h3>Section 1: General Conduct</h3>
+                <p>Students must maintain the highest standards of Christian integrity...</p>
+            </div>
+            <div class="stat-card">
+                <h3>Section 2: Dress Code</h3>
+                <p>Proper NCLC uniform must be worn at all times during school hours...</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

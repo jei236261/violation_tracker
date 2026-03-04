@@ -1,0 +1,296 @@
+:root {
+    --nclc-blue: #0047AB;
+    --nclc-yellow: #FFD700;
+    --bg-gray: #f4f9fc;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--nclc-blue);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- AUTHENTICATION SCREENS (Index, Register, Roles, Login) --- */
+.auth-wrapper {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--nclc-blue); /* Strictly Blue Background */
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.auth-card {
+    background: white;
+    padding: 50px 40px;
+    border-radius: 45px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+.auth-card h1, .auth-card h2 {
+    color: var(--nclc-blue);
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+.btn-yellow {
+    background-color: var(--nclc-yellow);
+    color: var(--nclc-blue);
+    border: none;
+    padding: 18px;
+    border-radius: 15px;
+    width: 100%;
+    font-size: 1.1rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin: 10px 0;
+    transition: 0.3s ease;
+}
+
+.btn-yellow:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+}
+
+/* --- INTERNAL DASHBOARD (Sidebar & Main Content) --- */
+.sidebar {
+    width: 280px;
+    background-color: var(--nclc-blue);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+}
+
+.main-content {
+    flex: 1;
+    background-color: var(--bg-gray);
+    margin: 15px 15px 15px 0;
+    border-radius: 50px;
+    padding: 45px;
+    overflow-y: auto;
+}
+
+/* THE 4 CARDS GRID */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 35px 10px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    border-bottom: 10px solid var(--nclc-yellow);
+}
+
+.stat-num {
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--nclc-blue);
+}
+
+.stat-card span {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: #bbb;
+    text-transform: uppercase;
+}
+
+/* --- MODERN TEXTBOX DESIGN --- */
+input, textarea, select {
+    width: 100%;
+    padding: 16px 20px;
+    margin: 10px 0;
+    border: 2px solid #e1e8ef; /* Soft gray border */
+    border-radius: 15px;      /* Matches your card curvature */
+    background-color: #ffffff;
+    font-size: 1rem;
+    color: var(--nclc-blue);
+    font-family: inherit;
+    transition: all 0.3s ease; /* Smooth transition for focus */
+    outline: none;
+}
+
+/* Change style when the user clicks the box */
+input:focus, textarea:focus, select:focus {
+    border-color: var(--nclc-yellow); /* Yellow border on click */
+    background-color: #fffdf0;        /* Very light yellow tint */
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.2); /* Soft glow */
+}
+
+/* Styling the placeholder text */
+input::placeholder, textarea::placeholder {
+    color: #a0aec0;
+    font-weight: 400;
+}
+
+/* Extra styling for textareas (Description box) */
+textarea {
+    min-height: 120px;
+    resize: none; /* Prevents user from messing up your layout */
+}
+
+/* FORCING THE 4-COLUMN GRID */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* Exactly 4 cards across */
+    gap: 20px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.stat-card {
+    background: white;
+    padding: 30px 10px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    border-bottom: 10px solid #FFD700; /* Strict retention of your design */
+}
+
+/* --- SIDEBAR CONTAINER --- */
+.sidebar {
+    width: 280px;
+    background-color: #0047AB; /* NCLC Blue */
+    height: 100vh;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    color: #FFD700; /* NCLC Yellow */
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+/* --- NAVIGATION LINKS --- */
+.nav-item {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    padding: 15px 20px;
+    margin: 8px 0;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Icon spacing */
+.nav-item span {
+    margin-right: 12px;
+}
+
+/* Hover Effect */
+.nav-item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    transform: translateX(5px);
+}
+
+/* Active Page Highlight */
+.nav-item.active {
+    background-color: #FFD700; /* Yellow */
+    color: #0047AB; /* Blue text */
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* --- LOGOUT BUTTON --- */
+.logout-btn {
+    margin-top: auto;
+    padding: 15px;
+    text-align: center;
+    color: white;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background-color: #ff4d4d;
+    border-color: #ff4d4d;
+}
+
+/* Layout to keep Sidebar and Content side-by-side */
+.dashboard-body {
+    display: flex;
+    margin: 0;
+    background-color: #0047AB; /* NCLC Blue */
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-content {
+    flex-grow: 1;
+    background-color: #f4f9fc;
+    margin: 15px;
+    border-radius: 40px; /* The curved look from your dashboard */
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers content horizontally */
+    justify-content: center; /* Centers content vertically */
+    text-align: center;
+}
+
+.about-card {
+    max-width: 600px; /* Keeps the text from spreading too wide */
+}
+
+.status-tag {
+    background: #e1f5fe;
+    color: #01579b;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.auth-card {
+    /* ... keep your existing styles (background, padding, etc.) ... */
+
+    /* ADD THESE LINES */
+    max-height: 80vh;       /* Limits height to 80% of the screen */
+    overflow-y: auto;       /* Shows scrollbar when content is too long */
+    padding-right: 20px;    /* Adds space so text doesn't touch the scrollbar */
+}
+
+/* OPTIONAL: Style the scrollbar to match your NCLC theme */
+.auth-card::-webkit-scrollbar {
+    width: 6px;
+}
+
+.auth-card::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.auth-card::-webkit-scrollbar-thumb {
+    background: #FFD700; /* NCLC Yellow */
+    border-radius: 10px;
+}

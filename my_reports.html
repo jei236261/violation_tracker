@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Reports - NCLC SVS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="display: flex; margin: 0; background-color: #0047AB; height: 100vh;">
+
+    <div class="sidebar" style="width: 280px; padding: 30px 20px; display: flex; flex-direction: column; color: white;">
+        <h2 style="color: #FFD700; text-align: center; margin-bottom: 40px;">NCLC SVS</h2>
+        <nav style="display: flex; flex-direction: column;">
+            <a href="/dashboard?role={{role}}" class="nav-item">🏠 Dashboard</a>
+    
+            {% if role == 'Faculty' or role == 'Teacher' %}
+            <a href="/student_directory?role={{role}}" class="nav-item">👥 Student Directory</a>
+            <a href="/all-reports?role={{role}}" class="nav-item">📋 All Reports</a>
+            {% else %}
+            <a href="/report?role={{role}}" class="nav-item">🚩 Report Incident</a>
+            {% endif %}
+
+            {% if role == 'Admin' %}
+                <a href="/all-reports?role={{role}}" class="nav-item">📋 All Reports</a>
+                <a href="/student-history?role={{role}}" class="nav-item">⏳ Student History</a>
+            {% endif %}
+
+            <a href="/my_reports?role={{role}}" class="nav-item">📂 My Reports</a>
+            <a href="/about?role={{role}}" class="nav-item">ℹ️ About NCLC SVS</a>
+        </nav>
+
+        <a href="/" class="logout-btn" style="margin-top: auto; padding: 15px; text-align: center; border: 1px solid rgba(255,255,255,0.3); color: white; text-decoration: none; border-radius: 12px;">Logout</a>
+    </div>
+
+    <div class="main-content" style="flex-grow: 1; background-color: #f4f9fc; margin: 15px; border-radius: 40px; padding: 40px; overflow-y: auto;">
+        <h1 style="color: #0047AB; margin-bottom: 30px;">📂 My Submitted Reports</h1>
+        
+        <div style="background: white; border-radius: 20px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+            {% if reports %}
+                <table style="width: 100%; border-collapse: collapse; text-align: left;">
+                    <thead>
+                        <tr style="border-bottom: 2px solid #f0f0f0; color: #888;">
+                            <th style="padding: 15px;">Incident Type</th>
+                            <th style="padding: 15px;">Location</th>
+                            <th style="padding: 15px;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for report in reports %}
+                        <tr style="border-bottom: 1px solid #f9f9f9;">
+                            <td style="padding: 15px; font-weight: 500;">{{ report.incident_type }}</td>
+                            <td style="padding: 15px;">{{ report.location }}</td>
+                            <td style="padding: 15px;">
+                                <span style="padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; 
+                                    {% if report.status == 'Pending' %} background: #fff3cd; color: #856404;
+                                    {% elif report.status == 'Resolved' %} background: #d4edda; color: #155724;
+                                    {% else %} background: #d1ecf1; color: #0c5460; {% endif %}">
+                                    {{ report.status }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div style="text-align: center; padding: 40px;">
+                    <p style="color: #888;">You haven't submitted any reports yet.</p>
+                    <a href="/report?role={{role}}" style="color: #0047AB; font-weight: bold; text-decoration: none;">Report an incident now →</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

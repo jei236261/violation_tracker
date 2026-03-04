@@ -1,0 +1,34 @@
+<div class="main-content" style="display: flex; gap: 20px;">
+    <div style="flex: 1; background: white; padding: 30px; border-radius: 30px;">
+        <h2>{{ report.incident_type }}</h2>
+        <p><strong>Description:</strong> {{ report.description }}</p>
+        <hr>
+        <p><strong>Reported By:</strong> {{ report.reporter_name }}</p>
+        <p><strong>Involved Student:</strong> <a href="/student-profile/{{ report.student_id }}">{{ report.student_name }}</a></p>
+    </div>
+
+    <div style="width: 350px; background: #f9f9f9; padding: 25px; border-radius: 30px; border: 1px solid #eee;">
+        <h3>Update Status</h3>
+        <form action="/update-report/{{ report.id }}" method="POST">
+            <label>Status</label>
+            <select name="status" style="width: 100%; padding: 10px; margin-bottom: 15px;">
+                <option value="Pending">Pending</option>
+                <option value="Investigating">Investigating</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Dismissed">Dismissed</option>
+            </select>
+
+            <label>Severity</label>
+            <select name="severity" style="width: 100%; padding: 10px; margin-bottom: 15px;">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label>Admin Notes</label>
+            <textarea name="admin_notes" style="width: 100%; height: 100px; padding: 10px;"></textarea>
+
+            <button type="submit" class="btn-yellow" style="width: 100%; margin-top: 20px; background: #0047AB; color: white;">SAVE DECISION</button>
+        </form>
+    </div>
+</div>

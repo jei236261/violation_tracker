@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Login - NCLC SVS</title>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h2>Login as {{ role }}</h2>
+            <p style="color: #666; margin-bottom: 30px;">Please enter your credentials</p>
+            
+            <form action="/login?role={{role}}" method="POST">
+                <input type="text" name="email_or_id" placeholder="Email or Student ID/Teacher ID/Admin ID" required>
+                <input type="password" name="password" placeholder="Password" required>
+                
+                <button type="submit" class="btn-yellow">LOGIN TO DASHBOARD</button>
+            </form>
+            
+            <div style="margin-top: 25px;">
+                <a href="/roles" style="text-decoration: none; color: #888;">← Change Role</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

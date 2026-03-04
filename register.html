@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register - NCLC SVS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h1 style="color: var(--nclc-blue);">Create Account</h1>
+            <p style="color: #666; margin-bottom: 25px;">Fill in your details to register</p>
+            
+            <form action="/register" method="POST">
+                <input type="text" name="first_name" placeholder="First Name" required>
+                <input type="text" name="last_name" placeholder="Last Name" required>
+                <input type="email" name="email" placeholder="Email (@nclc.edu.ph)" required>
+                <input type="text" name="student_id" placeholder="Student ID/Teacher ID/Admin ID (e.g. 2024-0001)" required>
+                <input type="password" name="password" placeholder="Password" required>
+                
+                <button type="submit" class="btn-yellow">REGISTER</button>
+            </form>
+
+                <label style="display: block; margin-top: 15px; font-weight: bold;">Account Type</label>
+                <select name="role" style="width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 20px;">
+                    <option value="Student">Student</option>
+                    <option value="Teacher">Teacher / Instructor</option>
+                    <option value="Admin">Admin</option>
+                </select>
+
+            <div style="margin-top: 20px;">
+                <a href="/" style="text-decoration: none; color: var(--nclc-blue); font-weight: bold;">
+                    Already have an account? Login
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

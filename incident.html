@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Case Detail - NCLC SVS</title>
+</head>
+<body>
+    <div class="wrapper">
+        <nav class="sidebar"> </nav>
+        <main class="main-content">
+            <h1>Case Detail: #NC-1024</h1>
+            <div style="display:grid; grid-template-columns: 2fr 1fr; gap:20px;">
+                <div class="auth-card" style="width:100%; text-align:left;">
+                    <h3>Incident Summary</h3>
+                    <p><b>Student:</b> Juan Dela Cruz</p>
+                    <p><b>Violation:</b> Improper Grooming (Haircut)</p>
+                    <p><b>Narrative:</b> Student was warned twice regarding the school's haircut policy for male students.</p>
+                </div>
+                <div class="auth-card" style="width:100%;">
+                    <h3>Admin Actions</h3>
+                    <p>Current Status: <b>Pending</b></p>
+                    <button class="btn-yellow">Apply Sanction</button>
+                    <button class="btn-yellow" style="background:#eee; color:#333;">Dismiss Case</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
